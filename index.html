@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Body Radiation - Interactive Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        .card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+        
+        /* Animation for radiation arrows */
+        @keyframes flow {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+        .radiation-line {
+            stroke-dasharray: 5;
+            animation: flow 1s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Header / Hero Section -->
+    <header class="gradient-bg text-white py-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Black Body Radiation</h1>
+            <p class="text-xl text-blue-200 mb-8 italic">Exploring heat, emission, and the physics of the stars.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-blue-500/20 border border-blue-400 px-4 py-2 rounded-full text-sm">#Infrared</span>
+                <span class="bg-blue-500/20 border border-blue-400 px-4 py-2 rounded-full text-sm">#Thermodynamics</span>
+                <span class="bg-blue-500/20 border border-blue-400 px-4 py-2 rounded-full text-sm">#Physics</span>
+            </div>
+            
+            <!-- Keywords Section -->
+            <div class="mt-10 flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
+                <span class="text-xs uppercase tracking-widest text-blue-300 font-bold w-full mb-2">Key Vocabulary</span>
+                <span class="px-3 py-1 bg-white/10 rounded border border-white/20 text-sm">Emission</span>
+                <span class="px-3 py-1 bg-white/10 rounded border border-white/20 text-sm">Absorption</span>
+                <span class="px-3 py-1 bg-white/10 rounded border border-white/20 text-sm">Infrared</span>
+                <span class="px-3 py-1 bg-white/10 rounded border border-white/20 text-sm">Intensity</span>
+                <span class="px-3 py-1 bg-white/10 rounded border border-white/20 text-sm">Black Body</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+        
+        <!-- Learning Objectives -->
+        <section class="card p-8 border-l-8 border-blue-600">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                Learning Objectives
+            </h2>
+            <ul class="list-disc list-inside space-y-2 text-slate-700">
+                <li>Describe the emission and absorption of <strong>infrared radiation</strong>.</li>
+                <li>Explain the relationship between the temperature of a body and its <strong>intensity and wavelength</strong>.</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: IR Radiation & Thermographs -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">Absorption and Emission</h2>
+                <p class="text-lg mb-4 text-slate-700">All objects absorb and emit infrared radiation. The hotter an object is, the more infrared radiation it emits.</p>
+                <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400 mb-4">
+                    <p class="font-semibold italic">"A body at constant temperature is absorbing radiation at the same rate as it is emitting it."</p>
+                </div>
+                <p class="text-slate-600 text-sm italic">Note: The temperature of a body increases when the body absorbs radiation faster than it emits radiation.</p>
+            </div>
+            <div class="card p-6 bg-slate-100 flex flex-col items-center">
+                <h3 class="font-bold mb-4">The Thermograph</h3>
+                <div class="relative w-full h-64 bg-white rounded-lg overflow-hidden flex items-center justify-center">
+                    <svg width="200" height="240" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="coldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff0000;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#ffff00;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#00ffff;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="warmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff0000;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff8800;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M50,10 C55,10 60,15 60,20 C60,25 55,30 50,30 C45,30 40,25 40,20 C40,15 45,10 50,10 M40,30 L60,30 L70,60 L60,60 L60,110 L40,110 L40,60 L30,60 Z" fill="url(#coldGrad)" id="bodySvg" />
+                    </svg>
+                    <div class="absolute bottom-4 right-4 flex flex-col items-center gap-2">
+                        <button onclick="updateHeat('warm')" class="px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600 shadow-md">Warm</button>
+                        <button onclick="updateHeat('cold')" class="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 shadow-md">Cold</button>
+                    </div>
+                </div>
+                <p class="text-sm mt-4 text-slate-500">Red: High Emission | Blue: Low Emission</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Temperature vs Wavelength -->
+        <section>
+            <h2 class="text-3xl font-bold mb-6 text-center">Intensity vs Wavelength</h2>
+            <div class="card p-6">
+                <canvas id="radiationChart" height="120"></canvas>
+                <div class="mt-6 text-slate-700">
+                    <ul class="grid md:grid-cols-2 gap-4">
+                        <li class="flex items-start gap-2">
+                            <div class="w-4 h-4 rounded-full bg-red-500 mt-1 shrink-0"></div>
+                            <span><strong>Hot Objects:</strong> Shorter wavelengths (&lambda;<sub>1</sub>) and higher peak intensity.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <div class="w-4 h-4 rounded-full bg-blue-500 mt-1 shrink-0"></div>
+                            <span><strong>Cold Objects:</strong> Longer wavelengths (&lambda;<sub>2</sub>) and lower peak intensity.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: What is a Black Body? -->
+        <section class="bg-slate-900 text-white p-12 rounded-2xl shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-6">What is a Black Body?</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <p class="text-lg mb-6 leading-relaxed">A <strong>perfect black body</strong> is an object that absorbs and emits all the radiation incident on it. It does not reflect or transmit any radiation.</p>
+                        <div class="space-y-4">
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <h4 class="font-bold">Examples of Near-Perfect Black Bodies</h4>
+                                <ul class="text-sm text-slate-300 list-disc list-inside mt-2">
+                                    <li>Stars</li>
+                                    <li>Filament Lamps</li>
+                                    <li>The Earth</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                        <h4 class="font-bold text-orange-400 mb-3 flex items-center gap-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-3-3-3 3"/><path d="m15 18-3-3-3 3"/><path d="M12 3v6"/></svg>
+                             Shiny Objects vs. Black Bodies
+                        </h4>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li><strong>Shiny objects</strong> are the worst absorbers and emitters of any radiation.</li>
+                            <li>They are <strong>good reflectors</strong> of Infrared (IR) radiation.</li>
+                            <li>A good absorber is also a good emitter, meaning a perfect black body is the <strong>best possible emitter</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </section>
+
+        <!-- Section 4: The Experiment -->
+        <section id="experiment">
+            <div class="flex items-end gap-3 mb-8">
+                <h2 class="text-3xl font-bold">Investigating Emission by Colour</h2>
+                <p class="text-slate-500 text-sm mb-1 pb-1 border-b">Andy's Cooling Experiment</p>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="card p-6 bg-blue-50 border border-blue-100">
+                        <h3 class="font-bold mb-3 text-blue-900">Experimental Method</h3>
+                        <ol class="text-xs text-slate-700 space-y-2 list-decimal list-inside">
+                            <li>Boil water and pour equal volumes into a shiny, black, and blue can.</li>
+                            <li>Record the initial temperature.</li>
+                            <li>Record the temperature every minute for 10 minutes.</li>
+                        </ol>
+                        <hr class="my-4 border-blue-200">
+                        <div class="space-y-1">
+                            <p class="text-xs"><strong>Independent Variable:</strong> Colours</p>
+                            <p class="text-xs"><strong>Dependent Variable:</strong> Change in temperature</p>
+                            <p class="text-xs"><strong>Control Variables:</strong> Volume of water, size of can, duration</p>
+                        </div>
+                    </div>
+                    <div class="card p-6 overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="p-2">Time (m)</th>
+                                    <th class="p-2">Shiny (°C)</th>
+                                    <th class="p-2">Black (°C)</th>
+                                    <th class="p-2">Blue (°C)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 card p-6 shadow-lg">
+                    <h3 class="font-bold mb-4">Cooling Curves</h3>
+                    <canvas id="experimentChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="mt-8 grid md:grid-cols-2 gap-8">
+                <div class="card p-6 bg-green-50 border border-green-100">
+                    <h4 class="font-bold mb-2 text-green-800">Results Analysis</h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">As time increased, the water temperature decreased for all cans. However, the <strong>rate of decrease was higher for the black can</strong> because black bodies are excellent emitters of IR radiation.</p>
+                </div>
+                <div class="card p-6 bg-red-50 border border-red-100">
+                    <h4 class="font-bold mb-2 text-red-800">Errors & Improvements</h4>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                        <li><strong>Parallax error:</strong> Reading temperatures/volumes at wrong eye level.
+                            <br><span class="text-xs text-slate-500 ml-5">&rarr; Use digital thermometers.</span>
+                        </li>
+                        <li><strong>Reaction time:</strong> Manual recording delays.
+                            <br><span class="text-xs text-slate-500 ml-5">&rarr; Take several readings and calculate an average.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Earth -->
+        <section class="card p-8 bg-blue-900 text-white overflow-hidden relative">
+            <div class="flex flex-col md:flex-row items-center gap-12 relative z-10">
+                <div class="md:w-1/3">
+                    <svg viewBox="0 0 120 120" class="w-full h-auto drop-shadow-2xl">
+                        <rect width="120" height="120" fill="#0f172a" rx="10" />
+                        <circle cx="60" cy="110" r="45" fill="#1d4ed8" />
+                        <path d="M30,85 Q45,70 60,90 Q75,100 90,85" fill="#15803d" opacity="0.8" />
+                        <circle cx="60" cy="110" r="58" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 2" opacity="0.5" />
+                        <text x="60" y="50" fill="#93c5fd" font-size="4" text-anchor="middle" font-weight="bold">Atmosphere (GHGs)</text>
+                        <circle cx="10" cy="10" r="8" fill="#fbbf24" />
+                        <path d="M10,10 L25,25" stroke="#fbbf24" stroke-width="1" />
+                        <path d="M15,15 L40,65" stroke="#fcd34d" stroke-width="1.5" marker-end="url(#arrow-gold)" class="radiation-line" />
+                        <text x="20" y="45" fill="#fcd34d" font-size="3" transform="rotate(63 20 45)">Short-wave Solar</text>
+                        <path d="M40,65 L15,40" stroke="#fcd34d" stroke-width="1" stroke-dasharray="2" opacity="0.7" />
+                        <path d="M60,110 L80,55" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrow-red)" class="radiation-line" />
+                        <text x="75" y="85" fill="#f87171" font-size="3" transform="rotate(-70 75 85)">Long-wave IR</text>
+                        <path d="M80,55 Q90,70 75,95" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red)" class="radiation-line" />
+                        <text x="92" y="65" fill="#ef4444" font-size="3" font-weight="bold">Trapped Heat</text>
+                        <defs>
+                            <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 Z" fill="#fcd34d" />
+                            </marker>
+                            <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 Z" fill="#ef4444" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="md:w-2/3">
+                    <h2 class="text-3xl font-bold mb-6">The Earth as a Black Body</h2>
+                    <p class="text-sm text-blue-200 mb-6 italic">The temperature of the Earth depends on rates of absorption, emission, and reflection of radiation into space.</p>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="text-yellow-400 font-bold">1.</span>
+                            <span>The Earth absorbs and reflects solar radiation.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-yellow-400 font-bold">2.</span>
+                            <span>Earth emits long-wave IR radiation back to space.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-yellow-400 font-bold">3.</span>
+                            <span><strong>Greenhouse Effect:</strong> Long-wave radiations reflected and emitted by Earth are absorbed by greenhouse gases, warming the atmosphere.</span>
+                        </li>
+                        <li class="flex gap-3 border-t border-blue-700 pt-4 mt-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-400"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="m12.8 2.8 8.1 14.1c.4.7.4 1.5 0 2.2-.4.7-1.1 1.1-1.9 1.1H5c-.8 0-1.5-.4-1.9-1.1-.4-.7-.4-1.5 0-2.2L11.2 2.8c.4-.7 1.2-.7 1.6 0Z"/></svg>
+                            <span><strong>Global Warming:</strong> Current abnormal temperature increase occurs because <strong>Emission Rate < Absorption Rate</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section id="progress-check" class="space-y-6">
+            <h2 class="text-3xl font-bold text-center">Progress Check</h2>
+            <p class="text-center text-slate-500 mb-8">Type your answers below and click "Check" to see feedback!</p>
+            
+            <div class="grid gap-6">
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <p class="font-semibold mb-3">1. What do we call a perfect absorber and emitter of all radiation?</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pc-ans-1" placeholder="Your answer..." class="flex-1 border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <button onclick="checkProgress(1)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Check</button>
+                    </div>
+                    <p id="pc-feedback-1" class="mt-3 text-sm hidden"></p>
+                </div>
+
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <p class="font-semibold mb-3">2. As an object gets hotter, does its peak wavelength shift towards shorter or longer wavelengths?</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pc-ans-2" placeholder="Your answer..." class="flex-1 border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <button onclick="checkProgress(2)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Check</button>
+                    </div>
+                    <p id="pc-feedback-2" class="mt-3 text-sm hidden"></p>
+                </div>
+
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <p class="font-semibold mb-3">3. Which invisible part of the electromagnetic spectrum is associated with heat radiation?</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pc-ans-3" placeholder="Your answer..." class="flex-1 border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <button onclick="checkProgress(3)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Check</button>
+                    </div>
+                    <p id="pc-feedback-3" class="mt-3 text-sm hidden"></p>
+                </div>
+
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <p class="font-semibold mb-3">4. What type of surface is a better reflector of infrared: shiny or dull black?</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pc-ans-4" placeholder="Your answer..." class="flex-1 border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <button onclick="checkProgress(4)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Check</button>
+                    </div>
+                    <p id="pc-feedback-4" class="mt-3 text-sm hidden"></p>
+                </div>
+
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <p class="font-semibold mb-3">5. If the Earth's rate of emission is less than its rate of absorption, what happens to the temperature?</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pc-ans-5" placeholder="Your answer..." class="flex-1 border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <button onclick="checkProgress(5)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Check</button>
+                    </div>
+                    <p id="pc-feedback-5" class="mt-3 text-sm hidden"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 py-12 px-6 border-t mt-20 text-center">
+        <p class="text-slate-500">Interactive Science Module &copy; 2025 Stematrix.co.uk</p>
+        <p class="text-xs text-slate-400 mt-2">Built for Physics Class L9 - Black Body Radiation</p>
+    </footer>
+
+    <script>
+        function updateHeat(mode) {
+            const body = document.getElementById('bodySvg');
+            body.setAttribute('fill', mode === 'warm' ? 'url(#warmGrad)' : 'url(#coldGrad)');
+        }
+
+        const ctxRad = document.getElementById('radiationChart').getContext('2d');
+        new Chart(ctxRad, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 20}, (_, i) => i),
+                datasets: [
+                    { label: 'Hot Object', data: [0, 5, 20, 50, 80, 100, 95, 80, 60, 45, 30, 20, 15, 10, 8, 5, 4, 3, 2, 1], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4 },
+                    { label: 'Cold Object', data: [0, 1, 2, 4, 8, 15, 25, 35, 40, 38, 35, 30, 25, 20, 15, 12, 10, 8, 6, 5], borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4 }
+                ]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'top' }, title: { display: true, text: 'Intensity vs Wavelength Distribution' } }, scales: { x: { title: { display: true, text: 'Wavelength (λ)' }, ticks: { display: false } }, y: { title: { display: true, text: 'Intensity' }, ticks: { display: false } } } }
+        });
+
+        const expData = [{time:0, shiny:80, black:80, blue:80}, {time:1, shiny:78, black:74, blue:76}, {time:2, shiny:77, black:71, blue:73}, {time:3, shiny:76, black:68, blue:71}, {time:4, shiny:75, black:65, blue:69}, {time:5, shiny:74, black:63, blue:68}, {time:6, shiny:73, black:61, blue:67}, {time:7, shiny:72, black:59, blue:66}, {time:8, shiny:70, black:57, blue:64}, {time:9, shiny:69, black:54, blue:63}, {time:10, shiny:67, black:53, blue:61}];
+        const tbody = document.getElementById('tableBody');
+        expData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="p-2 border-b">${row.time}</td><td class="p-2 border-b">${row.shiny}</td><td class="p-2 border-b text-red-600 font-bold">${row.black}</td><td class="p-2 border-b">${row.blue}</td>`;
+            tbody.appendChild(tr);
+        });
+
+        const ctxExp = document.getElementById('experimentChart').getContext('2d');
+        new Chart(ctxExp, {
+            type: 'line',
+            data: {
+                labels: expData.map(d => d.time),
+                datasets: [
+                    { label: 'Shiny Can', data: expData.map(d => d.shiny), borderColor: '#94a3b8', tension: 0.2 },
+                    { label: 'Black Can (Best Emitter)', data: expData.map(d => d.black), borderColor: '#1e293b', borderDash: [5, 5], borderWidth: 3, tension: 0.2 },
+                    { label: 'Blue Can', data: expData.map(d => d.blue), borderColor: '#3b82f6', tension: 0.2 }
+                ]
+            },
+            options: { responsive: true, scales: { x: { title: { display: true, text: 'Time (minutes)' } }, y: { title: { display: true, text: 'Temperature (°C)' }, min: 50 } } }
+        });
+
+        function checkProgress(qNum) {
+            const input = document.getElementById(`pc-ans-${qNum}`);
+            const feedback = document.getElementById(`pc-feedback-${qNum}`);
+            const val = input.value.trim().toLowerCase();
+            feedback.classList.remove('hidden');
+            let isCorrect = false, message = "";
+            switch(qNum) {
+                case 1: isCorrect = val.includes("black body"); message = isCorrect ? "Correct! A black body is a perfect absorber and emitter." : "Try again. It starts with 'B'. Think about a body that reflects nothing."; break;
+                case 2: isCorrect = val === "shorter"; message = isCorrect ? "Well done! Peak intensity shifts to shorter wavelengths as heat increases." : "Incorrect. Hot peaks are further to the left (shorter wavelength)."; break;
+                case 3: isCorrect = val.includes("infrared") || val === "ir"; message = isCorrect ? "Correct! Infrared (IR) is heat radiation." : "Try again. It's 'infra-...' something."; break;
+                case 4: isCorrect = val === "shiny"; message = isCorrect ? "Perfect! Shiny surfaces reflect IR." : "Incorrect. Shiny surfaces are better reflectors; dull surfaces absorb."; break;
+                case 5: isCorrect = val.includes("increase") || val.includes("rise") || val.includes("hot") || val.includes("up"); message = isCorrect ? "Correct! If absorption > emission, the object heats up." : "Try again. Think about energy balance."; break;
+            }
+            feedback.innerText = message;
+            feedback.className = `mt-3 text-sm ${isCorrect ? 'text-green-600 font-bold' : 'text-red-500 font-medium'}`;
+            input.classList.toggle('border-green-500', isCorrect);
+            input.classList.toggle('border-red-400', !isCorrect);
+        }
+    </script>
+</body>
+</html>
